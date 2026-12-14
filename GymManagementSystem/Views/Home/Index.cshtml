@@ -1,11 +1,155 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using GymManagementSystem.ViewModels.HomeViewModels
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+
+    // Sessions calculations for the stacked bar
+    var totalSessions = Model.UpcomingSessions + Model.OngoingSessions + Model.CompletedSessions;
+    var upcomingSessPct = totalSessions > 0 ? (int)Math.Round(Model.UpcomingSessions * 100.0 / totalSessions) : 0;
+    var ongoingSessPct = totalSessions > 0 ? (int)Math.Round(Model.OngoingSessions * 100.0 / totalSessions) : 0;
+    var completedSessPct = totalSessions > 0 ? Math.Max(0, 100 - upcomingSessPct - ongoingSessPct) : 0;
+
+    // Membership coverage calculation (Active memberships out of Total members)
+    var coveragePct = Model.TotalMembers > 0
+        ? Math.Min(100, (int)Math.Round(Model.ActiveMemberships * 100.0 / Model.TotalMembers))
+        : 0;
 }
 
-<div class="text-center">
-                    <h1 class="display-4">Welcome</h1>
-                    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Banner -->
+<section class="hero" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;">
+    <div>
+        <h1>Welcome back, GymAdmin 👋</h1>
+        <p>Here is what is happening in the gym today.</p>
+    </div>
+    <div class="hero-actions" style="margin-top:0;">
+        <a class="btn-r light" asp-controller="Member" asp-action="Create">
+            <i class="bi bi-person-plus"></i> Add member
+        </a>
+        <a class="btn-r glass" asp-controller="Membership" asp-action="Create">
+            <i class="bi bi-card-checklist"></i> New membership
+        </a>
+    </div>
+</section>
+
+<!-- 6 KPI Cards (2 Rows x 3 Columns) -->
+<div class="kpi-grid" style="margin-bottom:20px;">
+    <!-- Row 1 -->
+    <div class="card-r kpi">
+        <div class="kpi-icon"><i class="bi bi-people"></i></div>
+        <div>
+            <div class="kpi-value">@Model.TotalMembers</div>
+            <div class="kpi-label">Total members</div>
+        </div>
+    </div>
+
+    <div class="card-r kpi">
+        <div class="kpi-icon ok"><i class="bi bi-person-check"></i></div>
+        <div>
+            <div class="kpi-value">@Model.ActiveMemberships</div>
+            <div class="kpi-label">Active members</div>
+        </div>
+    </div>
+
+    <div class="card-r kpi">
+        <div class="kpi-icon info"><i class="bi bi-person-badge"></i></div>
+        <div>
+            <div class="kpi-value">@Model.TotalTrainers</div>
+            <div class="kpi-label">Trainers</div>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="card-r kpi">
+        <div class="kpi-icon info"><i class="bi bi-calendar-plus"></i></div>
+        <div>
+            <div class="kpi-value">@Model.UpcomingSessions</div>
+            <div class="kpi-label">Upcoming sessions</div>
+        </div>
+    </div>
+
+    <div class="card-r kpi">
+        <div class="kpi-icon warn"><i class="bi bi-lightning-charge"></i></div>
+        <div>
+            <div class="kpi-value">@Model.OngoingSessions</div>
+            <div class="kpi-label">Ongoing sessions</div>
+        </div>
+    </div>
+
+    <div class="card-r kpi">
+        <div class="kpi-icon mute"><i class="bi bi-calendar-check"></i></div>
+        <div>
+            <div class="kpi-value">@Model.CompletedSessions</div>
+            <div class="kpi-label">Completed sessions</div>
+        </div>
+    </div>
 </div>
 
+<!-- Bottom Split Section -->
+<div class="split">
+    <!-- Left Card: Sessions Breakdown -->
+    <div class="card-r card-pad" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+                <h2 style="margin:0;font-size:16px;font-weight:800;color:var(--route-navy);">Sessions</h2>
+                <span style="font-size:13px;color:var(--muted);font-weight:600;">@totalSessions total</span>
+            </div>
 
+            <div class="stack-bar" style="margin-bottom:18px;">
+                <span style="width:@upcomingSessPct%;background:var(--info);"></span>
+                <span style="width:@ongoingSessPct%;background:var(--warn);"></span>
+                <span style="width:@completedSessPct%;background:var(--mute);"></span>
+            </div>
 
+            <div class="legend" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="legend-row" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="display:flex;align-items:center;gap:8px;">
+                        <span class="dot" style="background:var(--info);"></span> Upcoming
+                    </span>
+                    <b>@Model.UpcomingSessions</b>
+                </div>
+                <div class="legend-row" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="display:flex;align-items:center;gap:8px;">
+                        <span class="dot" style="background:var(--warn);"></span> Ongoing
+                    </span>
+                    <b>@Model.OngoingSessions</b>
+                </div>
+                <div class="legend-row" style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="display:flex;align-items:center;gap:8px;">
+                        <span class="dot" style="background:var(--mute);"></span> Completed
+                    </span>
+                    <b>@Model.CompletedSessions</b>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Card: Membership Coverage & Quick Links -->
+    <div class="card-r card-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <h2 style="margin:0;font-size:16px;font-weight:800;color:var(--route-navy);">Membership coverage</h2>
+            <span style="font-size:13px;color:var(--muted);font-weight:600;">@Model.ActivePlans active plans</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:22px;margin-bottom:22px;flex-wrap:wrap;">
+            <div class="ring" style="--p:@coveragePct;background:conic-gradient(var(--route-navy) calc(var(--p) * 1%), var(--line-2) 0);">
+                <div class="ring-inner">
+                    <div>
+                        <strong>@coveragePct%</strong>
+                        <span>active</span>
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin:0;font-size:14px;color:var(--muted);line-height:1.6;flex:1;min-width:180px;">
+                <strong style="color:var(--ink);">@Model.ActiveMemberships</strong> of <strong style="color:var(--ink);">@Model.TotalMembers</strong> members have a membership running today.
+            </p>
+        </div>
+
+        <div class="quick" style="grid-template-columns:repeat(2, 1fr);">
+            <a asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
+            <a asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
+            <a asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
+            <a asp-controller="Membership" asp-action="Index"><i class="bi bi-card-checklist"></i> Memberships</a>
+        </div>
+    </div>
+</div>

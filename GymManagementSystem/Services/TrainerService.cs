@@ -1,7 +1,6 @@
 using AutoMapper;
 using GymManagementSystem.Entities;
 using GymManagementSystem.RepositoriesContracts;
-using GymManagementSystem.Repositries;
 using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.TrainerViewModels;
 using System.Linq.Expressions;
@@ -10,12 +9,11 @@ namespace GymManagementSystem.Services
 {
     public class TrainerService : ITrainerService
     {
-        private readonly ITrainerRepository _trainerRepository;
+        private readonly IGenericRepository<Trainer> _trainerRepository;
         private readonly ISessionRepository _sessionRepository;
         private readonly IMapper _mapper;
-
-        public TrainerService(ITrainerRepository trainerRepository, ISessionRepository sessionRepository, IMapper mapper)
-        {
+        public TrainerService(IGenericRepository<Trainer> trainerRepository, ISessionRepository sessionRepository, IMapper mapper)
+        { 
             _trainerRepository = trainerRepository;
             _sessionRepository = sessionRepository;
             _mapper = mapper;
@@ -52,7 +50,7 @@ namespace GymManagementSystem.Services
 
             var trainer = _mapper.Map<Trainer>(trainerVM);
 
-            return await _trainerRepository.CreateAsync(trainer, ct) > 0;
+            return await _trainerRepository.AddAsync(trainer, ct) > 0;
 
         }
 

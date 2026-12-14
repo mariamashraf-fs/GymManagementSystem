@@ -10,7 +10,7 @@ namespace GymManagementSystem.Entities
         public DateOnly DateOfBirth { get; set; }
         public Gender Gender { get; set; } 
 
-        public Address Address { get; set; }
+        public Address Address { get; set; } = null!;
 
     }
 }

@@ -1,9 +1,11 @@
 using AutoMapper;
 using AutoMapper.Execution;
-using Microsoft.Extensions.Options;
-using GymManagementSystem.ViewModels.TrainerViewModels;
 using GymManagementSystem.Entities;
+using GymManagementSystem.ViewModels.MembershipViewModels;
 using GymManagementSystem.ViewModels.MemberViewModels;
+using GymManagementSystem.ViewModels.SessionViewModels;
+using GymManagementSystem.ViewModels.TrainerViewModels;
+using Microsoft.Extensions.Options;
 using System.Security.Policy;
 using Member = GymManagementSystem.Entities.Member;
 
@@ -15,6 +17,8 @@ namespace GymManagementSystem.Profiles
         {
             MapMethod();
             MapTrainer();
+            MapMembership();
+            MapSession();
         }
 
         private void MapMethod()
@@ -55,9 +59,11 @@ namespace GymManagementSystem.Profiles
         private void MapTrainer()
         {
             CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Speciality, options => options.MapFrom(src => src.Specialities.ToString()))
                 .ForMember(dest => dest.Address, options => options.MapFrom(src => $"{src.Address.BuildingNumber}-{src.Address.Street}-{src.Address.City}"));
 
             CreateMap<Trainer, TrainerDetailsViewModel>()
+                .ForMember(dest => dest.Speciality, options => options.MapFrom(src => src.Specialities.ToString()))
                 .ForMember(dest => dest.Address, options => options.MapFrom(src => $"{src.Address.BuildingNumber}-{src.Address.Street}-{src.Address.City}"))
                 .ForMember(dest => dest.DOB, options => options.MapFrom(src => src.DateOfBirth.ToShortDateString()))
                 .ForMember(dest => dest.HiringDate, options => options.MapFrom(src => src.HireDate.ToShortDateString()));
@@ -90,6 +96,22 @@ namespace GymManagementSystem.Profiles
                     dest.Address.Street = src.Street;
                     dest.Address.BuildingNumber = src.BuildingNumber;
                 });
+        }
+
+        private void MapMembership()
+        {
+            CreateMap<Membership, MembershipViewModel>();
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+        }
+
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                    .ForMember(dest => dest.TrainerSpecialty, opt => opt.MapFrom(src => src.Trainer.Specialities.ToString()));
+
+            CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<Session, UpdateSessionViewModel>().ReverseMap();
         }
     }
 }

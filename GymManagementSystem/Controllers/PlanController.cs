@@ -75,6 +75,22 @@ namespace GymManagementSystem.Controllers
 
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct)
+        {
+            var result = await _planService.TogglePlanStatusAsync(id, ct);
+
+            if (result)
+                TempData["SuccessMessage"] = "Plan activity changed";
+            else
+                TempData["ErrorMessage"] = "Cannot change status for a plan with active or upcoming memberships";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
+ 
 
         #region Temp Data
 

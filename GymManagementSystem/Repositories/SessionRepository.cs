@@ -2,21 +2,29 @@ using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
 using GymManagementSystem.RepositoriesContracts;
 using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
 
-namespace GymManagementSystem.Repositries
+namespace GymManagementSystem.Repositories
 {
-    public class SessionRepository : ISessionRepository
+    public class SessionRepository : GenericRepository<Session>, ISessionRepository
     {
-        private readonly GymDbContext _context;
-
-        public SessionRepository(GymDbContext context)
+        public SessionRepository(GymDbContext dbContext) : base(dbContext)
         {
-            _context = context;
         }
-        public async Task<bool> AnyAsync(Expression<Func<Session, bool>> predicate, CancellationToken ct = default)
+
+        public async Task<IEnumerable<Session>> GetSessionWithTrainerAsync(CancellationToken ct = default)
         {
-            return await _context.Sessions.AnyAsync(predicate,ct);
+            return await _dbContext.Sessions
+                .Include(session => session.Trainer)
+                .AsNoTracking()
+                .ToListAsync(ct);
+        }
+
+        public async Task<Session?> GetByIdWithTrainerAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbContext.Sessions
+                .Include(session => session.Trainer)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(session => session.Id == id, ct);
         }
     }
 }

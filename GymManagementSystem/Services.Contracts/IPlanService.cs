@@ -10,5 +10,6 @@ namespace GymManagementSystem.Services.Contracts
         public Task<UpdatePlanViewModel?> GetPlanToUpdateAsync(int id, CancellationToken ct = default!);
 
         public Task<bool> UpdatePlanAsync(int id , UpdatePlanViewModel UpdatedPlan , CancellationToken ct = default!);
+        Task<bool> TogglePlanStatusAsync(int id, CancellationToken ct = default);
     }
 }

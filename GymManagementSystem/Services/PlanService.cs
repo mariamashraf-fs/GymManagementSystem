@@ -18,7 +18,7 @@ namespace GymManagementSystem.Services
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
             //IPlanRepository planRepository = planRepository;
-            var plans = await _planRepository.GetAllAsync(ct);
+            var plans = await _planRepository.GetAllAsync(null, ct);
             var planViewModel = plans.Select(p => new PlanViewModel
             {
                 Id = p.Id,
@@ -39,7 +39,7 @@ namespace GymManagementSystem.Services
                 return null;
 
 
-            if (await HasActiveMemberships(id,ct))
+            if (await HasActiveMemberships(id, ct))
                 return null;
 
             var planToUpdate = new UpdatePlanViewModel
@@ -58,7 +58,7 @@ namespace GymManagementSystem.Services
             if (plan is null || !plan.IsActive)
                 return false;
 
-            if (await HasActiveMemberships(id,ct))
+            if (await HasActiveMemberships(id, ct))
                 return false;
 
             plan.Price = Updatedplan.Price;
@@ -70,7 +70,23 @@ namespace GymManagementSystem.Services
             return result;
         }
 
-        private async Task<bool> HasActiveMemberships(int planId , CancellationToken ct)
+
+        public async Task<bool> TogglePlanStatusAsync(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetByIdAsync(id, ct);
+            if (plan is null)
+                return false;
+
+            if (plan.IsActive && await HasActiveMemberships(id, ct))
+                return false;
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedAt = DateTime.Now;
+
+            return await _planRepository.UpdateAsync(ct) > 0;
+        }
+
+        private async Task<bool> HasActiveMemberships(int planId, CancellationToken ct)
         {
             var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == planId && m.EndDate > DateTime.Now, ct);
 
@@ -78,7 +94,7 @@ namespace GymManagementSystem.Services
 
 
         }
-           
+
     }
 
 

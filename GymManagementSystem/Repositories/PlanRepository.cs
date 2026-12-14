@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
 using GymManagementSystem.RepositoriesContracts;
+using System.Linq.Expressions;
 
 namespace GymManagementSystem.Repositories
 {
@@ -17,10 +18,16 @@ namespace GymManagementSystem.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct= default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan, bool>>? predicate = default, CancellationToken ct = default)
         {
-            var plans = await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
-            return plans;
+            IQueryable<Plan> query = _dbContext.Plans.AsNoTracking();
+
+            if (predicate is not null)
+            {
+                query = query.Where(predicate);
+            }
+
+            return await query.ToListAsync(ct);
         }
 
 
@@ -35,7 +42,7 @@ namespace GymManagementSystem.Repositories
             {
                 return await _dbContext.SaveChangesAsync(ct);
             }
-            catch(DbUpdateException ex)
+            catch (DbUpdateException ex)
             {
                 Console.WriteLine(ex);
                 return 0;

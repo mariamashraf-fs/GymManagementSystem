@@ -49,7 +49,7 @@ else
         @foreach (var plan in Model)
         {
             <!-- BACKEND: ONE card per plan The cards below are sample data -->
-            <div class="card-r plan-card @(plan.IsActive ? "" : "InActive")">
+           <div class="card-r plan-card @(plan.IsActive ? "" : "inactive")">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 
                     <h2 class="plan-name">@plan.Name</h2>

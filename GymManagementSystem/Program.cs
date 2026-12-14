@@ -3,7 +3,6 @@ using GymManagementSystem.DataSeeding;
 using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories;
 using GymManagementSystem.RepositoriesContracts;
-using GymManagementSystem.Repositries;
 using GymManagementSystem.Services;
 using GymManagementSystem.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
@@ -26,10 +25,15 @@ namespace GymManagementSystem
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
 
-            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
-            builder.Services.AddScoped<ITrainerService, TrainerService>();
-
+            
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
+
+            builder.Services.AddScoped<ISessionService, SessionService>();
 
             builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
             builder.Services.AddDbContext<GymDbContext>(options =>
