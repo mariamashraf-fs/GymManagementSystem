@@ -120,7 +120,7 @@
             .addClass("field-validation-valid")
             .removeClass("field-validation-error")
             .removeData("unobtrusiveContainer")
-            .find(">*")  // If we were using valmsg-replace, get the underlying error
+            .find(">*")  // If we were  valmsg-replace, get the underlying error
             .removeData("unobtrusiveContainer");
     }
 

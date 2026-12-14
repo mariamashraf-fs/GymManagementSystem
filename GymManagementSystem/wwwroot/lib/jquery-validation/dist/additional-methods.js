@@ -45,7 +45,7 @@
 
 /**
  * This is used in the United States to process payments, deposits,
- * or transfers using the Automated Clearing House (ACH) or Fedwire
+ * or transfers  the Automated Clearing House (ACH) or Fedwire
  * systems. A very common use case would be to validate a form for
  * an ACH bill payment.
  */
@@ -311,7 +311,7 @@ $.validator.addMethod( "cnhBR", function( value ) {
     return false;
   }
 
-  // Step 1 - using first Check Number:
+  // Step 1 -  first Check Number:
   for ( i = 0, j = 9, v = 0; i < 9; ++i, --j ) {
     sum += +( value.charAt( i ) * j );
   }
@@ -462,12 +462,12 @@ $.validator.addMethod( "cpfBR", function( value, element ) {
 		return false;
 	}
 
-	// Step 1 - using first Check Number:
+	// Step 1 -  first Check Number:
 	for ( i = 1; i <= 9; i++ ) {
 		sum = sum + parseInt( value.substring( i - 1, i ), 10 ) * ( 11 - i );
 	}
 
-	// If first Check Number (CN) is valid, move to Step 2 - using second Check Number:
+	// If first Check Number (CN) is valid, move to Step 2 -  second Check Number:
 	if ( checkResult( sum, firstCN ) ) {
 		sum = 0;
 		for ( i = 1; i <= 10; i++ ) {
@@ -819,7 +819,7 @@ $.validator.addMethod( "iban", function( value, element ) {
 
 	bbanpattern = bbancountrypatterns[ countrycode ];
 
-	// As new countries will start using IBAN in the
+	// As new countries will start  IBAN in the
 	// future, we only check if the countrycode is known.
 	// This prevents false negatives, while almost all
 	// false positives introduced by this, will be caught
