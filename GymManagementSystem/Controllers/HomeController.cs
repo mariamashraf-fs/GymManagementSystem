@@ -1,5 +1,5 @@
-using GymManagementSystem.Models;
 using Microsoft.AspNetCore.Mvc;
+using GymManagementSystem.Models;
 using System.Diagnostics;
 
 namespace GymManagementSystem.Controllers
