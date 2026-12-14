@@ -634,7 +634,7 @@ $.extend( $.validator, {
 					.trigger( "focusin" );
 				} catch ( e ) {
 
-					// Ignore IE throwing errors when focusing hidden elements
+					// Ignore IE throwing errors when foc hidden elements
 				}
 			}
 		},
@@ -788,7 +788,7 @@ $.extend( $.validator, {
 			}
 
 			// If normalizer is defined, then call it to retreive the changed value instead
-			// of using the real one.
+			// of  the real one.
 			// Note that `this` in the normalizer is `element`.
 			if ( normalizer ) {
 				val = normalizer.call( element, val );
@@ -1002,7 +1002,7 @@ $.extend( $.validator, {
 				// Link error back to the element
 				if ( error.is( "label" ) ) {
 
-					// If the error is a label, then associate using 'for'
+					// If the error is a label, then associate  'for'
 					error.attr( "for", elementID );
 
 					// If the element is not a child of an associated label, then it's necessary

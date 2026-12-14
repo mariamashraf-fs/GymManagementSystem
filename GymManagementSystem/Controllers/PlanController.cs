@@ -50,7 +50,7 @@ namespace GymManagementSystem.Controllers
 
 
         }
-        [ValidateAntiForgeryToken] 
+        [ValidateAntiForgeryToken] //Action Filter
 
         [HttpPost]
         public async Task<IActionResult> Edit([FromRoute]int id, UpdatePlanViewModel Updatedplan, CancellationToken ct)
