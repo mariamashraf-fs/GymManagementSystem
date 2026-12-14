@@ -1,4 +1,4 @@
-﻿namespace GymManagementSystem.ViewModels.PlansViewModels
+namespace GymManagementSystem.ViewModels.PlansViewModels
 {
     public class PlanViewModel
     {

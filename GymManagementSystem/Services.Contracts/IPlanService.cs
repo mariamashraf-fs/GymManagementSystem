@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.ViewModels.PlansViewModels;
+using GymManagementSystem.ViewModels.PlansViewModels;
 using System.Collections;
 
 namespace GymManagementSystem.Services.Contracts

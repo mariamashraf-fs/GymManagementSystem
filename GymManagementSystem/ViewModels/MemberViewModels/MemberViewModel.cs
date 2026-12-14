@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.Entities.Enums;
+using GymManagementSystem.Entities.Enums;
 
 namespace GymManagementSystem.ViewModels.MemberViewModels
 {

@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.Repositories;
+using GymManagementSystem.Repositories;
 using GymManagementSystem.RepositoriesContracts;
 using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.PlansViewModels;

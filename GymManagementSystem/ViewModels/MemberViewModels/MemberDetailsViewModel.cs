@@ -1,4 +1,4 @@
-﻿namespace GymManagementSystem.ViewModels.MemberViewModels
+namespace GymManagementSystem.ViewModels.MemberViewModels
 {
     public class MemberDetailsViewModel : MemberViewModel
     {

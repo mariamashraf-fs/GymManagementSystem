@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.Entities;
+using GymManagementSystem.Entities;
 
 namespace GymManagementSystem.RepositoriesContracts
 {

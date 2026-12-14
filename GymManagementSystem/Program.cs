@@ -1,16 +1,18 @@
-using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Contexts;
+using GymManagementSystem.DataSeeding;
 using GymManagementSystem.Profiles;
 using GymManagementSystem.Repositories;
 using GymManagementSystem.RepositoriesContracts;
+using GymManagementSystem.Repositries;
 using GymManagementSystem.Services;
 using GymManagementSystem.Services.Contracts;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,12 @@ namespace GymManagementSystem
 
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+
             builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
@@ -30,6 +38,15 @@ namespace GymManagementSystem
             });
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<GymDbContext>();
+                var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+                var seedFolderPath = Path.Combine(app.Environment.WebRootPath, "files");
+
+                await GymDataSeeding.SeedAsync(dbContext, seedFolderPath, logger);
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
