@@ -1,29 +1,30 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Contexts;
+using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories;
 using GymManagementSystem.RepositoriesContracts;
+using GymManagementSystem.Services.Contracts;
+using GymManagementSystem.ViewModels.PlansViewModels;
 
 namespace GymManagementSystem.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepository _planRepository;
-        private readonly IMembershipRepository _membershipRepository;
+        private readonly IPlanService _planService;
 
-        public PlanController(IPlanRepository planRepository, IMembershipRepository membershipRepository)
+        public PlanController(IPlanService planService)
         {
-            _planRepository = planRepository;
-            _membershipRepository = membershipRepository;
+            _planService = planService;
         }
 
 
 
         public async Task<IActionResult> Index(CancellationToken ct)
         {
-            //IPlanRepository planRepository = planRepository;
-            var plans = await _planRepository.GetAllAsync(ct);
-            return View(plans);
+            var planViewModel = await _planService.GetAllPlansAsync(ct);
+
+            return View(planViewModel);
         }
         public IActionResult IndexTest()
         {
@@ -39,21 +40,37 @@ namespace GymManagementSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
-            var plan = await _planRepository.GetByIdAsync(id, ct);
-            if (plan is null || !plan.IsActive)
+            var planToUpdate = await _planService.GetPlanToUpdateAsync(id, ct);
+            if(planToUpdate is null)
             {
-                TempData["ErrorMessage"] = "Plan cannot be updated because either doesnt exist or not active";
-                return RedirectToAction(nameof(Index));
-
-            }
-            var hasActiveMemberships = await _membershipRepository.AnyAsync(m=>m.PlanId==id && m.EndDate > DateTime.Now, ct);
-            if(hasActiveMemberships)
-            {
-                TempData["ErrorMessage"] = "Plan cannot be updated because it has active memeberships";
+                TempData["ErrorMessage"] = "This plan cannot be updated";
                 return RedirectToAction(nameof(Index));
             }
+            return View(planToUpdate);
 
-            return View(plan);
+
+        }
+        [ValidateAntiForgeryToken] 
+
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute]int id, UpdatePlanViewModel Updatedplan, CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+            {
+                return (View(Updatedplan));
+            }
+            var result = await _planService.UpdatePlanAsync(id, Updatedplan, ct);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan updated successfully";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                ModelState.AddModelError("", "Failed to update plan");
+                return View(Updatedplan);
+            }
 
 
         }

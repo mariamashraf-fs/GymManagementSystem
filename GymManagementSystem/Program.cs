@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Contexts;
 using GymManagementSystem.Repositories;
 using GymManagementSystem.RepositoriesContracts;
+using GymManagementSystem.Services;
+using GymManagementSystem.Services.Contracts;
 
 namespace GymManagementSystem
 {
@@ -16,6 +18,7 @@ namespace GymManagementSystem
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
