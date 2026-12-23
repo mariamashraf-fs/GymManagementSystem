@@ -6,6 +6,8 @@ namespace GymManagementSystem.ViewModels.MemberViewModels
 
         public string DateOfBirth { get; set; } = default!;
 
+        public string? Photo { get; set; }
+
         public string? MembershipStatus { get; set; } = default!;
         public string? MembershipStartDate { get; set; } = default!;
         public string? MembershipEndDate { get; set; } = default!;

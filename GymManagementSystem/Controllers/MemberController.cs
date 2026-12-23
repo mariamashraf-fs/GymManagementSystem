@@ -1,11 +1,13 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.MemberViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 
 namespace GymManagementSystem.Controllers
 {
+    [Authorize]
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;
@@ -91,7 +93,7 @@ namespace GymManagementSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Delete([FromRoute]int id, CancellationToken ct = default)
         {
@@ -104,6 +106,7 @@ namespace GymManagementSystem.Controllers
             return View(member);
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Delete")]

@@ -1,12 +1,13 @@
 using GymManagementSystem.Entities.Enums;
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
 namespace GymManagementSystem.ViewModels.MemberViewModels
 {
     public class CreateMemberViewModel
     {
-        [Required(ErrorMessage ="Name is required")]
-        [StringLength(50,MinimumLength =2 ,ErrorMessage ="Name must be between 2 and 50 characters")]
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
         public string Name { get; set; } = default!;
 
@@ -47,6 +48,9 @@ namespace GymManagementSystem.ViewModels.MemberViewModels
         [StringLength(100, ErrorMessage = "City at max is 100 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = default!;
+
+        [Display(Name = "Photo")]
+        public IFormFile? PhotoFile { get; set; }
 
     }
 }

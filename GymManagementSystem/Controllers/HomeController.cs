@@ -1,12 +1,14 @@
 using GymManagementSystem.Models;
 using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.HomeViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace GymManagementSystem.Controllers
 {
-    public class HomeController : Controller
+	[Authorize]
+	public class HomeController : Controller
     {
         private readonly IMemberService _memberService;
         private readonly ITrainerService _trainerService;
