@@ -1,5 +1,9 @@
 ﻿@{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+    var displayName = isSignedIn ? (User.Identity?.Name ?? "User") : "Guest";
+    var initial = !string.IsNullOrEmpty(displayName) ? displayName[0].ToString().ToUpper() : "U";
+    var userRole = User.IsInRole("SuperAdmin") ? "Super admin" : (User.IsInRole("Admin") ? "Admin" : "Member");
 }
 
 <!DOCTYPE html>
@@ -70,6 +74,28 @@
                 </div>
                 <div class="topbar-right">
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>
+
+                    @if (isSignedIn)
+                    {
+                        <div style="display:flex;align-items:center;gap:10px;padding:4px 10px 4px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;">
+                            <span class="avatar" style="width:32px;height:32px;font-size:13px;background:var(--route-navy);color:#fff;">@initial</span>
+                            <div style="line-height:1.15;">
+                                <div style="font-size:13px;font-weight:700;color:var(--ink);">@displayName</div>
+                                <div style="font-size:11px;color:var(--muted);">@userRole</div>
+                            </div>
+                            <form asp-controller="Account" asp-action="Logout" method="post" style="margin:0;">
+                                <button type="submit" class="icon-btn" title="Sign out" aria-label="Sign out" style="width:30px;height:30px;">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="btn-r btn-outline-r" asp-controller="Account" asp-action="Login" style="padding:6px 14px;font-size:13px;">
+                            <i class="bi bi-box-arrow-in-right"></i> Sign in
+                        </a>
+                    }
                 </div>
             </header>
 

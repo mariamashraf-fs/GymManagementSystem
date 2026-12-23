@@ -89,7 +89,7 @@ else
                     {
                         <a class="icon-btn" asp-action="Edit" asp-route-id="@session.Id" title="Edit"><i class="bi bi-pencil"></i></a>
                     }
-                    @if (session.Status != "Ongoing")
+                    @if (session.Status != "Ongoing" && User.IsInRole("SuperAdmin"))
                     {
                         <a class="icon-btn danger" asp-action="Delete" asp-route-id="@session.Id" title="Delete"><i class="bi bi-trash3"></i></a>
                     }

@@ -13,12 +13,14 @@
     var coveragePct = Model.TotalMembers > 0
         ? Math.Min(100, (int)Math.Round(Model.ActiveMemberships * 100.0 / Model.TotalMembers))
         : 0;
+
+    var userName = User.Identity?.IsAuthenticated == true ? User.Identity.Name : "GymAdmin";
 }
 
 <!-- Hero Banner -->
 <section class="hero" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;">
     <div>
-        <h1>Welcome back, GymAdmin 👋</h1>
+        <h1>Welcome back, @userName 👋</h1>
         <p>Here is what is happening in the gym today.</p>
     </div>
     <div class="hero-actions" style="margin-top:0;">

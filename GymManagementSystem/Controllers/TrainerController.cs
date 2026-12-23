@@ -1,10 +1,12 @@
 using GymManagementSystem.Services;
 using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.TrainerViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementSystem.Controllers
 {
+    [Authorize]
     public class TrainerController : Controller
     {
         private readonly ITrainerService _trainerService;
@@ -13,6 +15,7 @@ namespace GymManagementSystem.Controllers
         {
             _trainerService = trainerService;
         }
+
 
         [HttpGet]
         public async Task<IActionResult> Index(CancellationToken ct=default)
@@ -36,12 +39,14 @@ namespace GymManagementSystem.Controllers
             return View(trainerVM);
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> Create(CreateTrainerViewModel trainerVM,CancellationToken ct = default)
@@ -65,6 +70,7 @@ namespace GymManagementSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Edit([FromRoute] int id, CancellationToken ct = default)
         {
@@ -80,6 +86,7 @@ namespace GymManagementSystem.Controllers
         }
 
 
+        [Authorize(Roles = "SuperAdmin")]
         [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task<IActionResult> Edit([FromRoute] int id,TrainerEditViewModel updatedTrainer,CancellationToken ct = default)
@@ -102,6 +109,7 @@ namespace GymManagementSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "SuperAdmin")]
         [HttpGet]
         public async Task<IActionResult> Delete([FromRoute] int id,CancellationToken ct)
         {
@@ -116,6 +124,8 @@ namespace GymManagementSystem.Controllers
             return View(trainerToDelete);
         }
 
+
+        [Authorize(Roles = "SuperAdmin")]
         [ValidateAntiForgeryToken]
         [HttpPost]
         [ActionName("Delete")]

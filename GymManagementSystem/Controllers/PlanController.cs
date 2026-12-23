@@ -1,15 +1,17 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Contexts;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories;
 using GymManagementSystem.RepositoriesContracts;
 using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.PlansViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.Controllers
 {
-    public class PlanController : Controller
+	[Authorize]
+	public class PlanController : Controller
     {
         private readonly IPlanService _planService;
 
@@ -37,7 +39,8 @@ namespace GymManagementSystem.Controllers
             // return View ( new Member() {Id =1} );
         }
 
-        [HttpGet]
+		[Authorize(Roles = "SuperAdmin")]
+		[HttpGet]
         public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
             var planToUpdate = await _planService.GetPlanToUpdateAsync(id, ct);
@@ -50,7 +53,9 @@ namespace GymManagementSystem.Controllers
 
 
         }
-        [ValidateAntiForgeryToken] //Action Filter
+
+		[Authorize(Roles = "SuperAdmin")]
+		[ValidateAntiForgeryToken] //Action Filter
 
         [HttpPost]
         public async Task<IActionResult> Edit([FromRoute]int id, UpdatePlanViewModel Updatedplan, CancellationToken ct)
@@ -75,7 +80,8 @@ namespace GymManagementSystem.Controllers
 
         }
 
-        [HttpPost]
+		[Authorize(Roles = "SuperAdmin")]
+		[HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct)
         {

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
 namespace GymManagementSystem.ViewModels.MemberViewModels
@@ -34,5 +35,10 @@ namespace GymManagementSystem.ViewModels.MemberViewModels
         [StringLength(100, ErrorMessage = "City at max is 100 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
         public string City { get; set; } = default!;
+
+        public string? Photo { get; set; }
+
+        [Display(Name = "Photo")]
+        public IFormFile? PhotoFile { get; set; }
     }
 }

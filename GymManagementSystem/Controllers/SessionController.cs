@@ -1,10 +1,12 @@
 ﻿using GymManagementSystem.Services.Contracts;
 using GymManagementSystem.ViewModels.SessionViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymManagementSystem.Controllers
 {
-    public class SessionController : Controller
+	[Authorize]
+	public class SessionController : Controller
     {
         private readonly ISessionService _sessionService;
 
@@ -99,7 +101,8 @@ namespace GymManagementSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        [HttpGet]
+		[Authorize(Roles = "SuperAdmin")]
+		[HttpGet]
         public async Task<IActionResult> Delete([FromRoute] int id, CancellationToken ct = default)
         {
             var session = await _sessionService.GetSessionDetailsAsync(id, ct);
@@ -111,7 +114,8 @@ namespace GymManagementSystem.Controllers
             return View(session);
         }
 
-        [HttpPost]
+		[Authorize(Roles = "SuperAdmin")]
+		[HttpPost]
         [ValidateAntiForgeryToken]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct = default)
